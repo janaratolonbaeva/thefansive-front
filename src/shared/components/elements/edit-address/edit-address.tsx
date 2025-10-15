@@ -7,10 +7,9 @@ import * as z from "zod"
 import { OfficeWhiteBlack, Personal } from "@/shared/icons"
 import countries from "@/shared/utils/countries.json"
 
-import { Button } from "../../ui"
+import { Button, ModalLayout } from "../../ui"
 import Input from "../../ui/input"
-import { Popup } from "../../ui/popup/popup"
-import { PopupHeader } from "../../ui/popup/popup-header"
+import { PopupHeader } from "../../ui/popup-header"
 import RadixSelect, { OptionType } from "../../ui/radix-select"
 
 export enum BillingType {
@@ -113,8 +112,11 @@ const EditAddressPopup: React.FC<EditAddressPopupProps> = ({
   }
 
   return (
-    <Popup open={open} modalId="edit-address-modal" onClose={handleClose}>
-      <div className="max-h-[90vh] space-y-8 overflow-y-auto">
+    <ModalLayout isOpen={open} onClose={handleClose} closeOnOverlayClick={true}>
+      <div
+        className="flex max-h-[90vh] w-full max-w-[800px] flex-col gap-6 overflow-y-auto pr-3"
+        onClick={(e) => e.stopPropagation()}
+      >
         <div className="flex w-full flex-col gap-6 rounded-[20px] bg-slate-100 p-6">
           <PopupHeader onClose={handleClose}>Edit address</PopupHeader>
           <div className="flex flex-col gap-5">
@@ -269,7 +271,7 @@ const EditAddressPopup: React.FC<EditAddressPopupProps> = ({
           </Button>
         </div>
       </div>
-    </Popup>
+    </ModalLayout>
   )
 }
 

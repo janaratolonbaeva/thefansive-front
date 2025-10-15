@@ -1,20 +1,18 @@
 "use client"
 
+import Image from "next/image"
+import { useRouter } from "next/navigation"
+import { FC, useState } from "react"
 import AddNewAddressPopup from "@/shared/components/elements/add-new-address/add-new-address"
 import EditAddressPopup from "@/shared/components/elements/edit-address/edit-address"
-import { Button } from "@/shared/components/ui"
-import Checkbox from "@/shared/components/ui/checkbox"
+import { Button, Checkbox } from "@/shared/components/ui"
 import ContainerLayout from "@/shared/components/ui/container-layout"
 import Input from "@/shared/components/ui/input"
-import { useModal } from "@/shared/hooks/client/use-modal"
 import Check from "@/shared/icons/check"
 import CreditCard from "@/shared/icons/credit-card"
 import NowPayments from "@/shared/icons/now-payments"
 import { Currency, getCurrencySymbol } from "@/shared/store/currency-store"
 import { getRoutes } from "@/shared/utils/get-routes"
-import Image from "next/image"
-import { useRouter } from "next/navigation"
-import { FC, useState } from "react"
 import AddressItem from "./components/address-item"
 
 const fakeDeliveryData = [
@@ -78,17 +76,8 @@ const PaymentPage: FC = () => {
   const [activeTab, setActiveTab] = useState<"card" | "crypto">("card")
   const [isCheckedSameAddress, setIsCheckedSameAddress] = useState<boolean>(false)
   const [isCheckedAgreePayment, setIsCheckedAgreePayment] = useState<boolean>(false)
-
-  const addNewAddressPopup = useModal("add-new-address-modal")
-  const editAddressPopup = useModal("edit-address-modal")
-
-  const handleCheckboxSameAddressChange = () => {
-    setIsCheckedSameAddress(!isCheckedSameAddress)
-  }
-
-  const handleCheckboxAgreePaymentChange = () => {
-    setIsCheckedAgreePayment(!isCheckedAgreePayment)
-  }
+  const [isAddNewAddressOpen, setIsAddNewAddressOpen] = useState<boolean>(false)
+  const [isEditAddressOpen, setIsEditAddressOpen] = useState<boolean>(false)
 
   const handleCheckout = () => {
     router.push(path)
@@ -105,7 +94,7 @@ const PaymentPage: FC = () => {
                   <h2 className="text-4xl font-bold text-gray-800">Shipping Address</h2>
                 </div>
                 <div>
-                  <Button size="lg" variant="light" className="flex" onClick={addNewAddressPopup.open}>
+                  <Button size="lg" variant="light" className="flex" onClick={() => setIsAddNewAddressOpen(true)}>
                     Add New Address
                   </Button>
                 </div>
@@ -115,17 +104,18 @@ const PaymentPage: FC = () => {
                   <AddressItem
                     title={fakeAddresses.title}
                     items={fakeAddresses.items}
-                    onClick={editAddressPopup.open}
+                    onClick={() => setIsEditAddressOpen(true)}
                   />
                 </div>
                 <div>
-                  <Checkbox
-                    id="same-address"
-                    isChecked={isCheckedSameAddress}
-                    onChange={handleCheckboxSameAddressChange}
-                  >
+                  <label htmlFor="same-address" className="flex cursor-pointer items-center">
+                    <Checkbox
+                      id="same-address"
+                      checked={isCheckedSameAddress}
+                      onCheckedChange={(v) => setIsCheckedSameAddress(Boolean(v))}
+                    />
                     <span className="ml-3 text-lg font-medium text-gray-800">Send an invoice to the same address</span>
-                  </Checkbox>
+                  </label>
                 </div>
               </div>
             </div>
@@ -278,17 +268,17 @@ const PaymentPage: FC = () => {
                 </div>
               </div>
               <div className="mb-6">
-                <Checkbox
-                  id="agree-payment"
-                  isChecked={isCheckedAgreePayment}
-                  onChange={handleCheckboxAgreePaymentChange}
-                  className="gap-[10px]"
-                >
+                <label htmlFor="agree-payment" className="flex cursor-pointer items-start gap-[10px]">
+                  <Checkbox
+                    id="agree-payment"
+                    checked={isCheckedAgreePayment}
+                    onCheckedChange={(v) => setIsCheckedAgreePayment(Boolean(v))}
+                  />
                   <span className="-mt-[3px] text-sm leading-6">
                     I acknowledge that the products I purchase are pre-order, custom-produced and cannot be returned or
                     exchanged. <span className="text-red-500">*</span>
                   </span>
-                </Checkbox>
+                </label>
               </div>
               <Button size="xl" className="w-full justify-center" onClick={() => handleCheckout()}>
                 Place Order
@@ -298,19 +288,19 @@ const PaymentPage: FC = () => {
         </div>
       </ContainerLayout>
       <AddNewAddressPopup
-        open={addNewAddressPopup.isOpen}
-        onClose={addNewAddressPopup.close}
+        open={isAddNewAddressOpen}
+        onClose={() => setIsAddNewAddressOpen(false)}
         onSaveAddress={(data) => {
           console.log("Address saved:", data)
-          addNewAddressPopup.close()
+          setIsAddNewAddressOpen(false)
         }}
       />
       <EditAddressPopup
-        open={editAddressPopup.isOpen}
-        onClose={editAddressPopup.close}
+        open={isEditAddressOpen}
+        onClose={() => setIsEditAddressOpen(false)}
         onSaveAddress={(data) => {
           console.log("Address edited:", data)
-          editAddressPopup.close()
+          setIsEditAddressOpen(false)
         }}
       />
     </div>

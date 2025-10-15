@@ -76,33 +76,33 @@ const CertificatesModal: React.FC<CertificatesModalProps> = ({ isOpen, onClose, 
   }
 
   return (
-    <ModalLayout
-      isOpen={isOpen}
-      onClose={onClose}
-      className="relative !w-[800px] !max-w-[800px] !bg-slate-100 p-7.5"
-      closeOnOverlayClick={true}
-    >
-      <button
-        onClick={onClose}
-        className="absolute top-4 right-4 z-10 flex h-14 w-14 items-center justify-center rounded-xl bg-slate-100 transition-colors hover:bg-slate-200"
+    <ModalLayout isOpen={isOpen} onClose={onClose} closeOnOverlayClick={true}>
+      <div
+        className={`relative max-h-[90vh] w-[800px] max-w-[800px] overflow-y-auto rounded-3xl bg-slate-100 p-7.5 shadow-xl`}
+        onClick={(e) => e.stopPropagation()}
       >
-        <Cancel className="h-6 w-6 text-slate-900" />
-      </button>
+        <button
+          onClick={onClose}
+          className="absolute top-4 right-4 z-10 flex h-14 w-14 items-center justify-center rounded-xl bg-slate-100 transition-colors hover:bg-slate-200"
+        >
+          <Cancel className="h-6 w-6 text-slate-900" />
+        </button>
 
-      <div className="mb-6">
-        <h2 className="text-2xl font-semibold text-slate-900">My Certificates</h2>
-      </div>
-
-      <div className="p-5">
-        <div className="mb-6 flex items-center gap-4 rounded-2xl bg-slate-100 p-1">
-          <TabButton tab="fan" activeTab={activeTab} setActiveTab={setActiveTab} title="Fan Certificates" />
-          <TabButton tab="donation" activeTab={activeTab} setActiveTab={setActiveTab} title="Donation Certificate" />
+        <div className="mb-6">
+          <h2 className="text-2xl font-semibold text-slate-900">My Certificates</h2>
         </div>
 
-        <div className="grid grid-cols-5 gap-2.5">
-          {filteredCertificates.map((certificate) => (
-            <CertificateCard certificate={certificate} onDownload={handleDownload} />
-          ))}
+        <div className="p-5">
+          <div className="mb-6 flex items-center gap-4 rounded-2xl bg-slate-100 p-1">
+            <TabButton tab="fan" activeTab={activeTab} setActiveTab={setActiveTab} title="Fan Certificates" />
+            <TabButton tab="donation" activeTab={activeTab} setActiveTab={setActiveTab} title="Donation Certificate" />
+          </div>
+
+          <div className="grid grid-cols-5 gap-2.5">
+            {filteredCertificates.map((certificate) => (
+              <CertificateCard certificate={certificate} onDownload={handleDownload} />
+            ))}
+          </div>
         </div>
       </div>
     </ModalLayout>

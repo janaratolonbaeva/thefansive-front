@@ -6,7 +6,6 @@ interface BaseModalProps {
   isOpen: boolean
   onClose: () => void
   children: React.ReactNode
-  className?: string
   showCloseButton?: boolean
   closeOnOverlayClick?: boolean
   disableOverlayClick?: boolean
@@ -16,7 +15,6 @@ const ModalLayout: React.FC<BaseModalProps> = ({
   isOpen,
   onClose,
   children,
-  className = "",
   closeOnOverlayClick = true,
   disableOverlayClick = false,
 }) => {
@@ -61,12 +59,7 @@ const ModalLayout: React.FC<BaseModalProps> = ({
       className="fixed inset-0 z-1000 flex items-center justify-center bg-black/35 backdrop-blur-sm"
       onClick={handleOverlayClick}
     >
-      <div
-        className={`relative max-h-[90vh] w-auto overflow-y-auto rounded-3xl bg-white shadow-xl ${className}`}
-        onClick={(e) => e.stopPropagation()}
-      >
-        {children}
-      </div>
+      {children}
     </div>
   )
 }

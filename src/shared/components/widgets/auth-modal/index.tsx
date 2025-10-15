@@ -1,7 +1,8 @@
 "use client"
 
-import React, { useState } from "react"
 import Logo from "@/shared/components/elements/logo"
+import React, { useState } from "react"
+import { ModalLayout } from "../../ui/modal-layout"
 import ForgotPasswordCodeSection from "./sections/forgot-password-code-section"
 import ForgotPasswordSection from "./sections/forgot-password-section"
 import LoginSection from "./sections/login-section"
@@ -11,7 +12,6 @@ import SignUpSection from "./sections/signup-section"
 import SignUpSuccessSection from "./sections/signup-success-section"
 import type { AuthModalMode } from "./types"
 import { CloseButton } from "./ui/close-button"
-import { ModalLayout } from "../../ui/modal-layout"
 
 interface AuthModalProps {
   onClose?: () => void
@@ -56,17 +56,17 @@ const AuthModal: React.FC<AuthModalProps> = ({ onClose, isOpen, initialMode = "l
   }
 
   return (
-    <ModalLayout
-      isOpen={isOpen}
-      onClose={handleClose}
-      disableOverlayClick
-      className="relative !w-[680px] !max-w-[680px] flex-col rounded-3xl !bg-white px-6 pt-8 pb-8"
-    >
-      <div className="absolute top-[14px] right-[24px]">
-        <CloseButton onClick={handleClose} />
+    <ModalLayout isOpen={isOpen} onClose={handleClose} disableOverlayClick>
+      <div
+        className={`relative max-h-[90vh] w-[680px] !max-w-[680px] flex-col overflow-y-auto rounded-3xl bg-white px-6 pt-8 pb-8 shadow-xl`}
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="absolute top-[14px] right-[24px]">
+          <CloseButton onClick={handleClose} />
+        </div>
+        <Logo className="w-[145px]" disabled />
+        {renderSection()}
       </div>
-      <Logo className="w-[145px]" disabled />
-      {renderSection()}
     </ModalLayout>
   )
 }

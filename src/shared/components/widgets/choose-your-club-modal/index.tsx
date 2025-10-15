@@ -84,48 +84,47 @@ const ChooseYourClubModal: React.FC<ChooseYourClubModalProps> = ({
   }
 
   return (
-    <ModalLayout
-      isOpen={isOpen}
-      onClose={handleCloseModal}
-      className="!bg-slate-100 px-16 py-9"
-      showCloseButton={true}
-      closeOnOverlayClick={true}
-    >
-      <div className="mb-4 flex items-center justify-between">
-        <h2 className="text-2xl font-semibold text-slate-900">Your Favorite</h2>
-        <button
-          onClick={onClose}
-          className="absolute top-6 right-6 z-10 flex h-10 w-10 items-center justify-center rounded-full border-1 border-[#CAD5E2] bg-white transition-colors"
-        >
-          <Cancel className="h-6 w-6 text-black" />
-        </button>
-      </div>
-      <FavoriteClubs clubs={favoriteClubs} />
-      <SearchFavoriteClub
-        className="mt-6"
-        searchValue={searchValue}
-        onChange={setSearchValue}
-        clubs={clubs}
-        onClubSelect={handleSearchClubSelect}
-        onClear={handleClearSearch}
-      />
-      <div className="mt-6 flex items-center gap-2">
-        <ClubFilterSelect placeholder="Sports" onChange={handleSportChange} value={selectedSport} />
-        <LeagueFilterSelect
-          placeholder="League"
-          onChange={handleLeagueChange}
-          value={selectedLeague}
-          selectedSport={selectedSport}
+    <ModalLayout isOpen={isOpen} onClose={handleCloseModal} showCloseButton={true} closeOnOverlayClick={true}>
+      <div
+        className={`relative max-h-[90vh] w-auto overflow-y-auto rounded-3xl bg-slate-100 px-16 py-9 shadow-xl`}
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="mb-4 flex items-center justify-between">
+          <h2 className="text-2xl font-semibold text-slate-900">Your Favorite</h2>
+          <button
+            onClick={onClose}
+            className="absolute top-6 right-6 z-10 flex h-10 w-10 items-center justify-center rounded-full border-1 border-[#CAD5E2] bg-white transition-colors"
+          >
+            <Cancel className="h-6 w-6 text-black" />
+          </button>
+        </div>
+        <FavoriteClubs clubs={favoriteClubs} />
+        <SearchFavoriteClub
+          className="mt-6"
+          searchValue={searchValue}
+          onChange={setSearchValue}
+          clubs={clubs}
+          onClubSelect={handleSearchClubSelect}
+          onClear={handleClearSearch}
+        />
+        <div className="mt-6 flex items-center gap-2">
+          <ClubFilterSelect placeholder="Sports" onChange={handleSportChange} value={selectedSport} />
+          <LeagueFilterSelect
+            placeholder="League"
+            onChange={handleLeagueChange}
+            value={selectedLeague}
+            selectedSport={selectedSport}
+          />
+        </div>
+
+        <ClubsCardList
+          className="mt-6"
+          clubs={clubs}
+          favoriteClubs={favoriteClubs}
+          onToggleFavorite={handleToggleFavorite}
+          onClubClick={handleClubClick}
         />
       </div>
-
-      <ClubsCardList
-        className="mt-6"
-        clubs={clubs}
-        favoriteClubs={favoriteClubs}
-        onToggleFavorite={handleToggleFavorite}
-        onClubClick={handleClubClick}
-      />
     </ModalLayout>
   )
 }

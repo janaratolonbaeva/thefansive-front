@@ -1,11 +1,11 @@
-import { I18nProviderClient } from "@/locale/client"
-import { TonProvider, Web3Provider } from "@/shared/components/elements/web3"
-import { ModalProvider, ProgressBarProvider, ReactQueryProvider } from "@/shared/providers"
-import "@/styles/tailwind.css"
 import { Metadata } from "next"
 import { Manrope } from "next/font/google"
 import { ReactElement } from "react"
 import { ToastContainer } from "react-toastify"
+import { I18nProviderClient } from "@/locale/client"
+import { TonProvider, Web3Provider } from "@/shared/components/elements/web3"
+import { ProgressBarProvider, ReactQueryProvider } from "@/shared/providers"
+import "@/styles/tailwind.css"
 
 const manrope = Manrope({
   subsets: ["latin"],

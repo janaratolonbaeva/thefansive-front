@@ -1,6 +1,6 @@
 import React from "react"
 import { Cancel } from "@/shared/icons"
-import { Button } from "../button"
+import { Button } from "./"
 
 type PopupHeaderProps = {
   children: string | React.ReactNode
