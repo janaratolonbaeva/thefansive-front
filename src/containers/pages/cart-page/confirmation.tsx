@@ -16,6 +16,11 @@ const fakeData = [
     sum: 20,
     currency: "USD" as Currency,
   },
+  {
+    text: "Tax:",
+    sum: 20,
+    currency: "USD" as Currency,
+  },
 ]
 
 const CartPage: FC = () => {
